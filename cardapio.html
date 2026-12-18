@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio - La Piazza</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+    <body id="pagina">
+
+    <header>
+
+        <h1 id="tituloPrincipal">La Piazza</h1>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="cardapio.html" aria-current="page">Cardápio</a>
+            <a href="contato.html">Contato</a>
+            <img src="imagem/logo.png" alt="Logo pizzaria" class="header-logo">
+
+        <div class="icones-nav">
+            <button id="btnFavoritos" class="icone-nav" onclick="abrirFavoritos()">❤ Favoritos <span id="contadorFavoritos" class="contador">0</span></button>
+            <button id="btnCarrinho" class="icone-nav" onclick="abrirCarrinho()">🛒 Carrinho <span id="contadorCarrinho" class="contador">0</span></button>
+            <div class="conta-nav" id="areaConta">
+                <a href="login.html" class="conta-botao">Entrar</a>
+            </div>
+        </div>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="cardapio-hero">
+            <img src="imagem/banner-rodizio-pizza.jpg" alt="Mesa com pizzas e ingredientes" class="cardapio-hero__img">
+            <div class="cardapio-hero__texto">
+                <span class="eyebrow">Cardápio</span>
+                <h2>Feito à lenha, do jeito que pizza tem que ser</h2>
+            </div>
+        </section>
+
+        <section class="menu-categoria">
+            <div class="container">
+                <div class="menu-categoria__heading">
+                    <span class="eyebrow">Salgadas</span>
+                    <h2>Pizzas Salgadas</h2>
+                    <span class="divider"></span>
+                </div>
+
+                <div class="menu-grid">
+
+                    <div class="menu-item" data-id="margherita" data-preco="65">
+                        <img src="imagem/marguerita.jpg" alt="Pizza Margherita" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Margherita</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 65</span>
+                            </div>
+                            <p class="menu-item__desc">Molho de tomate, mussarela de búfala, manjericão fresco e azeite extravirgem.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="abacaxi-bacon" data-preco="75">
+                        <img src="imagem/abacaxiebacon.jpg" alt="Pizza Abacaxi e bacon" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Abacaxi e bacon</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 75</span>
+                            </div>
+                            <p class="menu-item__desc">Mussarela, abacaxi e bacon.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="quattro-formaggi" data-preco="85">
+                        <img src="imagem/4queijos.jpg" alt="Pizza Quattro Formaggi" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Quattro Formaggi</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 85</span>
+                            </div>
+                            <p class="menu-item__desc">Mussarela, gorgonzola, parmesão e provolone gratinados.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="vegetariana" data-preco="60">
+                        <img src="imagem/vegetariana.jpg" alt="Pizza Vegetariana" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Vegetariana</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 60</span>
+                            </div>
+                            <p class="menu-item__desc">Molho de tomate, tomate cereja, berinjela e manjericão</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="calabresa" data-preco="55">
+                        <img src="imagem/calabresa.jpg" alt="Pizza Calabresa" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Calabresa</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 55</span>
+                            </div>
+                            <p class="menu-item__desc">Calabresa fatiada, cebola roxa e mussarela.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="cupim-alho" data-preco="78">
+                        <img src="imagem/cupimaoalho.jpg" alt="Pizza Cupim ao alho" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Cupim ao alho</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 78</span>
+                            </div>
+                            <p class="menu-item__desc">Mussarela, cupim e alho.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-categoria menu-categoria--alt">
+            <div class="container">
+                <div class="menu-categoria__heading">
+                    <span class="eyebrow">Doces</span>
+                    <h2>Pizzas Doces</h2>
+                    <span class="divider"></span>
+                </div>
+
+                <div class="menu-grid">
+
+                    <div class="menu-item" data-id="chocolate-morango" data-preco="65">
+                        <img src="imagem/chocolatecommorango.jpg" alt="Pizza de chocolate com morango" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Chocolate com Morango</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 65</span>
+                            </div>
+                            <p class="menu-item__desc">Chocolate ao leite derretido e morangos frescos fatiados.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="banana-canela" data-preco="55">
+                        <img src="imagem/bananacomcanela.webp" alt="Pizza de banana com canela" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Banana com Canela</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 55</span>
+                            </div>
+                            <p class="menu-item__desc">Banana caramelizada, canela e um fio de leite condensado.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="chocolate-caramelo" data-preco="58">
+                        <img src="imagem/caramelochocolate.avif" alt="Pizza de chocolate com caramelo" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Chocolate com caramelo</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 58</span>
+                            </div>
+                            <p class="menu-item__desc">Chocolate e caramelo.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="marshmallow" data-preco="68">
+                        <img src="imagem/morangomarchimelowchocolate.jpg" alt="Pizza de morango, chocolate e marshmallow" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Marshmallow</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 68</span>
+                            </div>
+                            <p class="menu-item__desc">Morango, chocolate e marshmallow.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="pistache" data-preco="85">
+                        <img src="imagem/pistache.avif" alt="Pizza de pistache" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Pistache</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 85</span>
+                            </div>
+                            <p class="menu-item__desc">Pistache e chocolate branco.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="frutas-vermelhas" data-preco="80">
+                        <img src="imagem/frutasvermelhas.webp" alt="Pizza de frutas vermelhas" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Frutas Vermelhas</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 80</span>
+                            </div>
+                            <p class="menu-item__desc">Frutas vermelhas e leite condensado.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="tres-sensacoes" data-preco="58">
+                        <img src="imagem/chocolatemorangobanana.webp" alt="Pizza de chocolate, morango e banana" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>3 sensações</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 58</span>
+                            </div>
+                            <p class="menu-item__desc">Chocolate, morango e banana.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-categoria">
+            <div class="container">
+                <div class="menu-categoria__heading">
+                    <span class="eyebrow">Bebidas</span>
+                    <h2>Para Acompanhar</h2>
+                    <span class="divider"></span>
+                </div>
+
+                <div class="menu-grid">
+
+                    <div class="menu-item" data-id="refrigerante" data-preco="10">
+                        <img src="imagem/refri.webp" alt="Refrigerante" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Refrigerante lata</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 10</span>
+                            </div>
+                            <p class="menu-item__desc">Coca-Cola, Guaraná ou Sprite, geladinho.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="suco-natural" data-preco="20">
+                        <img src="imagem/suco.jpg" alt="Suco natural" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Suco natural</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 20</span>
+                            </div>
+                            <p class="menu-item__desc">Laranja, limão ou maracujá, feito na hora.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="taca-vinho" data-preco="35">
+                        <img src="imagem/vinho.jpg" alt="Taça de vinho" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Taça de vinho</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 35</span>
+                            </div>
+                            <p class="menu-item__desc">Tinto ou branco, selecionado para harmonizar com a pizza.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-categoria menu-categoria--alt">
+            <div class="container">
+                <div class="menu-categoria__heading">
+                    <span class="eyebrow">Sobremesas</span>
+                    <h2>Para Fechar com Chave de Ouro</h2>
+                    <span class="divider"></span>
+                </div>
+
+                <div class="menu-grid">
+
+                    <div class="menu-item" data-id="tiramisu" data-preco="22">
+                        <img src="imagem/Tiramisù.jpg" alt="Tiramisù" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Tiramisù</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 22</span>
+                            </div>
+                            <p class="menu-item__desc">Receita tradicional italiana com café e mascarpone.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-id="petit-gateau" data-preco="26">
+                        <img src="imagem/petit.jpg" alt="Petit gateau" class="menu-item__img">
+                        <div class="menu-item__info">
+                            <div class="menu-item__header">
+                                <h3>Petit Gateau</h3>
+                                <span class="leader"></span>
+                                <span class="menu-item__price">R$ 26</span>
+                            </div>
+                            <p class="menu-item__desc">Bolo de chocolate quente com recheio cremoso e sorvete de creme.</p>
+                            <div class="menu-item__acoes">
+                                <button class="btn-favorito" onclick="alternarFavorito(this)">❤ Favoritar</button>
+                                <button class="btn-carrinho" onclick="adicionarAoCarrinho(this)">Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p id="rodape">
+        © 2026 La Piazza - Uma pizzaria que aquece o coração.
+        </p>
+
+    </footer>
+
+    <div id="painelCarrinho" class="painel-lateral" onclick="cliqueForaFecha(event, 'painelCarrinho')">
+        <div class="painel-conteudo">
+            <button class="painel-fechar" onclick="fecharPainel('painelCarrinho')">&times;</button>
+            <h2>Seu Carrinho</h2>
+            <div id="listaCarrinho"></div>
+            <p class="painel-total">Total: <span id="totalCarrinho">R$ 0</span></p>
+            <a href="finalizar.html" class="btn-finalizar" id="btnFinalizarPedido">Finalizar Pedido</a>
+        </div>
+    </div>
+
+    <div id="painelFavoritos" class="painel-lateral" onclick="cliqueForaFecha(event, 'painelFavoritos')">
+        <div class="painel-conteudo">
+            <button class="painel-fechar" onclick="fecharPainel('painelFavoritos')">&times;</button>
+            <h2>Seus Favoritos</h2>
+            <div id="listaFavoritos"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

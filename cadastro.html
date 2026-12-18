@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta - La Piazza</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="pagina">
+<header>
+
+        <h1 id="tituloPrincipal">La Piazza</h1>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="cardapio.html">Cardápio</a>
+            <a href="contato.html">Contato</a>
+            <img src="imagem/logo.png" alt="Logo pizzaria" class="header-logo">
+
+        <div class="icones-nav">
+            <button id="btnFavoritos" class="icone-nav" onclick="abrirFavoritos()">❤ Favoritos <span id="contadorFavoritos" class="contador">0</span></button>
+            <button id="btnCarrinho" class="icone-nav" onclick="abrirCarrinho()">🛒 Carrinho <span id="contadorCarrinho" class="contador">0</span></button>
+            <div class="conta-nav" id="areaConta">
+                <a href="login.html" class="conta-botao">Entrar</a>
+            </div>
+        </div>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="autenticacao">
+            <div class="autenticacao-card">
+                <h2>Criar conta</h2>
+                <p>Cadastre-se para guardar seus dados de entrega e fazer pedidos mais rápido.</p>
+
+                <form id="formCadastro" onsubmit="cadastrarUsuario(event)">
+
+                    <div class="campo">
+                        <label for="nomeCadastro">Nome completo</label>
+                        <input type="text" id="nomeCadastro" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="emailCadastro">E-mail</label>
+                        <input type="email" id="emailCadastro" placeholder="Digite seu e-mail" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefoneCadastro">Telefone</label>
+                        <input type="tel" id="telefoneCadastro" placeholder="(00) 00000-0000">
+                    </div>
+
+                    <div class="campo">
+                        <label for="enderecoCadastro">Endereço</label>
+                        <input type="text" id="enderecoCadastro" placeholder="Rua, número, bairro, cidade">
+                    </div>
+
+                    <div class="campo">
+                        <label for="senhaCadastro">Senha</label>
+                        <input type="password" id="senhaCadastro" placeholder="Crie uma senha" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="confirmarSenhaCadastro">Confirmar senha</label>
+                        <input type="password" id="confirmarSenhaCadastro" placeholder="Repita a senha" required>
+                    </div>
+
+                    <p id="mensagemErroCadastro" class="mensagem-erro"></p>
+
+                    <button type="submit">Criar conta</button>
+
+                </form>
+
+                <p class="autenticacao-link">
+                    Já tem conta? <a href="login.html">Entrar</a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p> © 2026 La Piazza - Uma pizzaria que aquece o coração.
+        </p>
+    </footer>
+
+
+    <div id="painelCarrinho" class="painel-lateral" onclick="cliqueForaFecha(event, 'painelCarrinho')">
+        <div class="painel-conteudo">
+            <button class="painel-fechar" onclick="fecharPainel('painelCarrinho')">&times;</button>
+            <h2>Seu Carrinho</h2>
+            <div id="listaCarrinho"></div>
+            <p class="painel-total">Total: <span id="totalCarrinho">R$ 0</span></p>
+            <a href="finalizar.html" class="btn-finalizar" id="btnFinalizarPedido">Finalizar Pedido</a>
+        </div>
+    </div>
+
+    <div id="painelFavoritos" class="painel-lateral" onclick="cliqueForaFecha(event, 'painelFavoritos')">
+        <div class="painel-conteudo">
+            <button class="painel-fechar" onclick="fecharPainel('painelFavoritos')">&times;</button>
+            <h2>Seus Favoritos</h2>
+            <div id="listaFavoritos"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

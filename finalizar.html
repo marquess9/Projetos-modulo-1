@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar pedido - La Piazza</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="pagina">
+<header>
+
+        <h1 id="tituloPrincipal">La Piazza</h1>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="cardapio.html">Cardápio</a>
+            <a href="contato.html">Contato</a>
+            <img src="imagem/logo.png" alt="Logo pizzaria" class="header-logo">
+
+        <div class="icones-nav">
+            <button id="btnFavoritos" class="icone-nav" onclick="abrirFavoritos()">❤ Favoritos <span id="contadorFavoritos" class="contador">0</span></button>
+            <button id="btnCarrinho" class="icone-nav" onclick="abrirCarrinho()">🛒 Carrinho <span id="contadorCarrinho" class="contador">0</span></button>
+            <div class="conta-nav" id="areaConta">
+                <a href="login.html" class="conta-botao">Entrar</a>
+            </div>
+        </div>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="checkout">
+
+            <div class="checkout__form">
+                <h2>Finalizar pedido</h2>
+
+                <form id="formFinalizar" onsubmit="finalizarPedido(event)">
+
+                    <div class="campo">
+                        <label for="nomeEntrega">Nome completo</label>
+                        <input type="text" id="nomeEntrega" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefoneEntrega">Telefone</label>
+                        <input type="tel" id="telefoneEntrega" placeholder="(00) 00000-0000" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="enderecoEntrega">Endereço de entrega</label>
+                        <input type="text" id="enderecoEntrega" placeholder="Rua, número, bairro, cidade" required>
+                    </div>
+
+                    <div class="campo">
+                        <label>Forma de pagamento</label>
+                        <div class="opcoes-pagamento">
+                            <label class="opcao-pagamento">
+                                <input type="radio" name="pagamento" value="pix" checked>
+                                Pix
+                            </label>
+                            <label class="opcao-pagamento">
+                                <input type="radio" name="pagamento" value="cartao">
+                                Cartão na entrega
+                            </label>
+                            <label class="opcao-pagamento">
+                                <input type="radio" name="pagamento" value="dinheiro">
+                                Dinheiro
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="botaoConfirmarPedido">Confirmar pedido</button>
+
+                </form>
+
+                <div id="resumoConfirmacao" class="resumo-confirmacao">
+                    <h2>Pedido confirmado! 🎉</h2>
+                    <p>
+                        Seu pedido <strong>#<span id="numeroPedido"></span></strong> foi recebido com sucesso.<br>
+                        Em breve entraremos em contato para confirmar a entrega.
+                    </p>
+                    <a href="index.html">Voltar ao início</a>
+                </div>
+            </div>
+
+            <div class="checkout__resumo">
+                <h3>Resumo do pedido</h3>
+                <div id="resumoItens"></div>
+                <p class="painel-total">Total: <span id="resumoTotal">R$ 0</span></p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p> © 2026 La Piazza - Uma pizzaria que aquece o coração.
+        </p>
+    </footer>
+
+
+    <div id="painelCarrinho" class="painel-lateral" onclick="cliqueForaFecha(event, 'painelCarrinho')">
+        <div class="painel-conteudo">
+            <button class="painel-fechar" onclick="fecharPainel('painelCarrinho')">&times;</button>
+            <h2>Seu Carrinho</h2>
+            <div id="listaCarrinho"></div>
+            <p class="painel-total">Total: <span id="totalCarrinho">R$ 0</span></p>
+            <a href="finalizar.html" class="btn-finalizar" id="btnFinalizarPedido">Finalizar Pedido</a>
+        </div>
+    </div>
+
+    <div id="painelFavoritos" class="painel-lateral" onclick="cliqueForaFecha(event, 'painelFavoritos')">
+        <div class="painel-conteudo">
+            <button class="painel-fechar" onclick="fecharPainel('painelFavoritos')">&times;</button>
+            <h2>Seus Favoritos</h2>
+            <div id="listaFavoritos"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

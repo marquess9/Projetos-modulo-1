@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Piazza</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+    <body id="pagina">
+
+    <header>
+
+        <h1 id="tituloPrincipal">La Piazza</h1>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="cardapio.html">Cardápio</a>
+            <a href="contato.html">Contato</a>
+            <img src="imagem/logo.png" alt="Logo pizzaria" class="header-logo">
+
+        <div class="icones-nav">
+            <button id="btnFavoritos" class="icone-nav" onclick="abrirFavoritos()">❤ Favoritos <span id="contadorFavoritos" class="contador">0</span></button>
+            <button id="btnCarrinho" class="icone-nav" onclick="abrirCarrinho()">🛒 Carrinho <span id="contadorCarrinho" class="contador">0</span></button>
+            <div class="conta-nav" id="areaConta">
+                <a href="login.html" class="conta-botao">Entrar</a>
+            </div>
+        </div>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="banner">
+            <img id="bannerPrincipal" src="imagem/banner.png" alt="Banner La Piazza">
+        </section>
+            <div class="cards">
+
+                <div class="card">
+                    <h2>Nosso ambiente</h2>
+                    <img src="imagem/fachada.jpg" alt="nosso ambiente" width="600" height="600">
+
+                    <h2 id="tituloNoticia1">
+                        Sobre a pizzaria
+                    </h2>
+
+                    <p id="textoNoticia1">
+                        Aberta em 2020, nossa pizzaria nasceu do desejo de tranformar massa em uma experiência. Aqui você encontra pizza com ingredientes selecionados, ambiente aconchegante e bebidas para cada gosto.
+                    </p>
+
+                </div>
+
+                <div class="card">
+                    <h2> A essência da pizza.</h2>
+                      
+                    <img src="imagem/pizza4.jpg" alt="pizza" width="600" height="600">
+                  
+                    <h2 id="tituloNoticia2">
+                     Artesanal
+                    </h2>
+
+                    <p id="textoNoticia2">
+                        Trabalhamos com produtores parceiros para garantir que sua pizza seja uma experiência incrível.
+                    </p>
+
+
+                </div>
+
+            </div>
+
+        <section class="about">
+
+            <div class="container about__grid">
+
+                <div class="about__text">
+                    <span class="eyebrow">Sobre</span>
+                    <h2>Mais que uma pizzaria, experiência</h2>
+                    <a href="sobre.html" class="btn btn--dark" id="btnConhecaMais">Conheça mais</a>
+                </div>
+
+                <div class="about__images">
+                    <img src="imagem/ambiente2.jpeg" alt="ambiente" class="about__img about__img--main">
+                    <img src="imagem/pizza5.avif" alt="pizza" class="about__img about__img--secondary">
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="gallery">
+
+            <div class="container gallery__heading">
+                <span class="eyebrow">Galeria</span>
+                <h2>Um ambiente pensado em aconchego.</h2>
+                <span class="divider"></span>
+            </div>
+
+            <div class="container gallery__grid">
+                <img src="imagem/ambiente3.jpg" alt="pizza">
+                <img src="imagem/mesa.png" alt="pizza">
+                <img src="imagem/clientes.jpg" alt="pizza">
+                <img src="imagem/ambiente.jpg" alt="pizza">
+            </div>
+
+        </section>
+
+    
+
+    </main>
+
+    <footer>
+
+        <p id="rodape">
+        © 2026 La Piazza - Uma pizzaria que aquece o coração.
+        </p>
+
+        <p class="creditos-dev">Desenvolvido por Lavínia e Cristiane</p>
+
+    </footer>
+
+    <div id="painelCarrinho" class="painel-lateral" onclick="cliqueForaFecha(event, 'painelCarrinho')">
+        <div class="painel-conteudo">
+            <button class="painel-fechar" onclick="fecharPainel('painelCarrinho')">&times;</button>
+            <h2>Seu Carrinho</h2>
+            <div id="listaCarrinho"></div>
+            <p class="painel-total">Total: <span id="totalCarrinho">R$ 0</span></p>
+            <a href="finalizar.html" class="btn-finalizar" id="btnFinalizarPedido">Finalizar Pedido</a>
+        </div>
+    </div>
+
+    <div id="painelFavoritos" class="painel-lateral" onclick="cliqueForaFecha(event, 'painelFavoritos')">
+        <div class="painel-conteudo">
+            <button class="painel-fechar" onclick="fecharPainel('painelFavoritos')">&times;</button>
+            <h2>Seus Favoritos</h2>
+            <div id="listaFavoritos"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
